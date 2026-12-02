@@ -1,0 +1,28 @@
+========================================================================
+TSMC On-Chip PDN Droop Simulation Summary — Node V(n004)
+========================================================================
+
+Simulator:   LTspice 26.1.1 (Windows, Normal solver, trap method)
+Circuit:     pdn_droop.net (1.0 V nominal supply, L_pkg = 1.5 nH)
+Load Step:   0.1 A to 2.5 A with 0.2 ns rise/fall edge
+Run Time:    0.751 seconds (4,037 iterations)
+
+Tested Configuration
+--------------------
+- Decoupling Capacitance (C_dec): 10 nF (10n)
+- Damping Resistance (R_damp):    0.5 Ohm
+
+Measured Results (Window: 2 ns to 17 ns)
+----------------------------------------
+- Minimum Rail Voltage (v_min):  -0.1865 V  (-0.186492711306 V)
+- Peak Overshoot Voltage (v_max): +1.8000 V  (1.79996871948 V)
+- Maximum Voltage Droop:          1.1865 V  (1.18649271131 V vs. 1.0 V)
+
+Key Engineering Takeaway
+------------------------
+With C_dec = 10 nF and R_damp = 0.5 Ohm, underdamped LC ringing is 
+substantially reduced compared to low-damping runs (which swung from 
+roughly -3.2 V to +4.8 V). However, a fast 2.4 A transient step across 
+1.5 nH package inductance still produces noticeable undershoot below 
+ground and overshoot up to 1.8 V, illustrating the importance of ESR 
+damping and decoupling placement in on-chip power delivery networks.
